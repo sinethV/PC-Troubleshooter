@@ -1,0 +1,78 @@
+---
+# Ansible configuration management:
+# installs Docker, deploys the portfolio container and the monitoring stack,
+# then verifies the sites and Grafana are answering.
+- name: Deploy portfolio + DevOps monitoring stack
+  hosts: devops
+  gather_facts: true
+  vars:
+    repo_dir: "{{ playbook_dir }}/.."
+    deploy_dir: /opt/techfix-devops
+    grafana_admin_password: admin
+
+  tasks:
+    - name: Install Docker (Ubuntu/Debian)
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+          - python3
+        state: present
+        update_cache: true
+      become: true
+      when: ansible_os_family == "Debian"
+
+    - name: Enable and start Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+      become: true
+
+    - name: Create deployment directory
+      ansible.builtin.file:
+        path: "{{ deploy_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Copy DevOps stack files
+      ansible.builtin.copy:
+        src: "{{ item.src }}"
+        dest: "{{ deploy_dir }}/{{ item.dest }}"
+        mode: "0644"
+      loop:
+        - { src: "{{ repo_dir }}/docker-compose.yml", dest: "docker-compose.yml" }
+        - { src: "{{ repo_dir }}/monitoring", dest: "monitoring" }
+        - { src: "{{ repo_dir }}/../social-links", dest: "social-links" }
+
+    - name: Start all containers
+      ansible.builtin.command: docker compose up -d --build
+      args:
+        chdir: "{{ deploy_dir }}"
+      changed_when: true
+
+    - name: Wait for the portfolio container
+      ansible.builtin.uri:
+        url: http://localhost:8081
+        return_content: true
+        status_code: 200
+      register: portfolio_check
+      retries: 12
+      delay: 5
+      until: portfolio_check.status is defined and portfolio_check.status == 200
+
+    - name: Wait for Grafana
+      ansible.builtin.uri:
+        url: http://localhost:3001/api/health
+        status_code: 200
+      register: grafana_check
+      retries: 12
+      delay: 5
+      until: grafana_check.status is defined and grafana_check.status == 200
+
+    - name: Show access URLs
+      ansible.builtin.debug:
+        msg:
+          - "Portfolio:  http://localhost:8081"
+          - "Prometheus: http://localhost:9090"
+          - "Grafana:    http://localhost:3001 (admin / {{ grafana_admin_password }})"

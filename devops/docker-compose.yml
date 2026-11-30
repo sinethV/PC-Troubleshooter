@@ -1,0 +1,84 @@
+# Full local DevOps stack:
+#   portfolio website + website probing + host metrics + Prometheus + Grafana
+#
+# Run:  docker compose up -d --build
+# Stop: docker compose down
+
+services:
+  portfolio:
+    build:
+      context: ../social-links
+    image: techfix-portfolio:latest
+    container_name: portfolio-site
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+    networks: [devops]
+
+  blackbox:
+    image: quay.io/prometheus/blackbox-exporter:v0.25.0
+    container_name: blackbox-exporter
+    command: --config.file=/etc/blackbox_exporter/config.yml
+    volumes:
+      - ./monitoring/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
+    ports:
+      - "9115:9115"
+    restart: unless-stopped
+    networks: [devops]
+
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:v1.8.2
+    container_name: node-exporter
+    # Mount root filesystem only on Linux hosts. On Docker Desktop/Windows
+    # this bind is not allowed, so node-exporter is skipped here; website
+    # probing via blackbox_exporter still works everywhere.
+    profiles: ["linux-metrics"]
+    command: --path.rootfs=/host
+    volumes:
+      - /:/host:ro,rslave
+    ports:
+      - "9100:9100"
+    restart: unless-stopped
+    networks: [devops]
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alert.rules.yml:/etc/prometheus/alert.rules.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+    depends_on: [blackbox]
+    networks: [devops]
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: grafana
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+    depends_on: [prometheus]
+    networks: [devops]
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  devops:
+    driver: bridge

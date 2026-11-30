@@ -1,0 +1,4 @@
+grafana_admin_password = "change-me"
+portfolio_port        = 8081
+grafana_port          = 3001
+prometheus_port       = 9090

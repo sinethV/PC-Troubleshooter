@@ -1,0 +1,28 @@
+groups:
+  - name: website-health
+    rules:
+      - alert: WebsiteDown
+        expr: probe_success == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Website is DOWN: {{ $labels.instance }}"
+          description: "The public site has failed health probes for 2 minutes."
+
+      - alert: WebsiteSlow
+        expr: probe_duration_seconds > 3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Website is slow: {{ $labels.instance }}"
+          description: "Response time above 3 seconds for 5 minutes."
+
+      - alert: SSLCertificateExpiringSoon
+        expr: probe_ssl_earliest_cert_expiry - time() < 7 * 24 * 3600
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "SSL certificate expires soon: {{ $labels.instance }}"
