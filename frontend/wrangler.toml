@@ -7,3 +7,7 @@ main = "worker.js"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
+
+# Ping the Render API every 10 minutes so its free tier never sleeps.
+[triggers]
+crons = ["*/10 * * * *"]

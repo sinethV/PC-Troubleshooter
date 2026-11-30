@@ -75,4 +75,16 @@ export default {
 
     return env.ASSETS.fetch(request);
   },
+
+  // Keep the Render free-tier API awake. Render spins down after ~15 minutes
+  // of inactivity; this cron runs every 10 minutes, so the API never sleeps
+  // and visitors never hit the 30-60s cold start.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(
+      fetch('https://pc-troubleshooter-api.onrender.com/api/v1/system/health', {
+        method: 'GET',
+        headers: { 'user-agent': 'techfix-pro-keepalive/1.0' },
+      }).catch(() => {})
+    );
+  },
 };
