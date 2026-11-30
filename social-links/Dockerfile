@@ -9,5 +9,6 @@ COPY dist/ /usr/share/nginx/html/
 
 EXPOSE 80
 
+# nginx:alpine has no curl/wget, so check that the nginx worker is alive.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD wget -qO- http://localhost/ >/dev/null || exit 1
+  CMD pgrep nginx >/dev/null 2>&1 || exit 1
