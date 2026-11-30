@@ -5,15 +5,15 @@
 
 window.PORTFOLIO = {
   // ---- Profile ----
-  name: 'Your Name',
-  initials: 'YN',
-  role: 'IT Professional & Systems Specialist',
-  tagline: 'I build reliable systems, solve hard technical problems, and turn messy workflows into simple tools.',
+  name: 'Moeun Sineth',
+  initials: 'MS',
+  role: 'IT Support Specialist',
+  tagline: 'I keep systems running, solve real technical problems, and make IT support simpler and more reliable.',
   about:
-    'I work across system administration, networking, cloud infrastructure and IT support. ' +
-    'I enjoy diagnosing real problems, automating repetitive work, and building tools that make ' +
-    'technical support faster and more accurate. I care about clear documentation, safe operations, ' +
-    'and systems that keep running.',
+    'I am an IT Support Specialist with hands-on experience in troubleshooting, system administration, ' +
+    'networking and cloud-hosted tools. I enjoy diagnosing real problems, supporting users, and building ' +
+    'practical tools that make technical support faster and more accurate. I care about clear ' +
+    'documentation, safe operations, and systems that keep running.',
 
   // Small facts shown in the hero. Replace with your real numbers or remove any you don't want.
   highlights: [
@@ -78,8 +78,8 @@ window.PORTFOLIO = {
 
   // ---- Social / contact links ----
   links: [
-    { name: 'Website / Portfolio', handle: 'your-portfolio.com', url: 'https://your-portfolio.com', icon: 'globe', color: '#22d3ee' },
-    { name: 'LinkedIn', handle: 'linkedin.com/in/yourprofile', url: 'https://linkedin.com/in/yourprofile', icon: 'linkedin', color: '#60a5fa' },
+    { name: 'Portfolio', handle: 'my-social-links.zircon-hamburger.workers.dev', url: 'https://my-social-links.zircon-hamburger.workers.dev', icon: 'globe', color: '#22d3ee' },
+    { name: 'LinkedIn', handle: 'linkedin.com/in/moeun-sineth-59592a379', url: 'https://www.linkedin.com/in/moeun-sineth-59592a379/', icon: 'linkedin', color: '#60a5fa' },
     { name: 'GitHub', handle: 'github.com/yourusername', url: 'https://github.com/yourusername', icon: 'github', color: '#e2e8f0' },
     { name: 'Telegram', handle: 't.me/yourusername', url: 'https://t.me/yourusername', icon: 'telegram', color: '#38bdf8' },
     { name: 'Facebook', handle: 'facebook.com/yourprofile', url: 'https://facebook.com/yourprofile', icon: 'facebook', color: '#3b82f6' },
