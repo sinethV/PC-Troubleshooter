@@ -80,9 +80,9 @@ window.PORTFOLIO = {
   links: [
     { name: 'Portfolio', handle: 'my-social-links.zircon-hamburger.workers.dev', url: 'https://my-social-links.zircon-hamburger.workers.dev', icon: 'globe', color: '#22d3ee' },
     { name: 'LinkedIn', handle: 'linkedin.com/in/moeun-sineth-59592a379', url: 'https://www.linkedin.com/in/moeun-sineth-59592a379/', icon: 'linkedin', color: '#60a5fa' },
-    { name: 'GitHub', handle: 'github.com/yourusername', url: 'https://github.com/yourusername', icon: 'github', color: '#e2e8f0' },
+    { name: 'GitHub', handle: 'github.com/sinethV', url: 'https://github.com/sinethV', icon: 'github', color: '#e2e8f0' },
     { name: 'Telegram', handle: 't.me/yourusername', url: 'https://t.me/yourusername', icon: 'telegram', color: '#38bdf8' },
-    { name: 'Facebook', handle: 'facebook.com/yourprofile', url: 'https://facebook.com/yourprofile', icon: 'facebook', color: '#3b82f6' },
+    { name: 'Facebook', handle: 'facebook.com/share/1AnTpPtptM', url: 'https://www.facebook.com/share/1AnTpPtptM/?mibextid=wwXIfr', icon: 'facebook', color: '#3b82f6' },
     { name: 'Email', handle: 'you@example.com', url: 'mailto:you@example.com', icon: 'mail', color: '#a78bfa' },
   ],
 
