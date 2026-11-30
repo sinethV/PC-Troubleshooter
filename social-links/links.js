@@ -7,13 +7,14 @@ window.PORTFOLIO = {
   // ---- Profile ----
   name: 'Moeun Sineth',
   initials: 'MS',
-  role: 'IT Support Specialist',
-  tagline: 'I keep systems running, solve real technical problems, and make IT support simpler and more reliable.',
+  role: 'IT Support Specialist · DevOps',
+  tagline: 'I keep systems running, automate deployments, and make IT support and infrastructure simpler and more reliable.',
   about:
     'I am an IT Support Specialist with hands-on experience in troubleshooting, system administration, ' +
-    'networking and cloud-hosted tools. I enjoy diagnosing real problems, supporting users, and building ' +
-    'practical tools that make technical support faster and more accurate. I care about clear ' +
-    'documentation, safe operations, and systems that keep running.',
+    'networking and cloud-hosted tools, and I work with DevOps practices — Docker containers, Terraform ' +
+    'infrastructure as code, Ansible configuration management, and Grafana monitoring. I enjoy diagnosing ' +
+    'real problems, automating repetitive work, and building tools that make support and operations ' +
+    'faster, safer and more accurate.',
 
   // Small facts shown in the hero. Replace with your real numbers or remove any you don't want.
   highlights: [
@@ -60,6 +61,36 @@ window.PORTFOLIO = {
       text: 'End-user support, diagnostics, ticketing and clear technical documentation.',
       color: '#f472b6',
     },
+    {
+      icon: 'docker',
+      title: 'Docker & Containers',
+      text: 'Containerized applications, images, Dockerfiles and reproducible deployments.',
+      color: '#38bdf8',
+    },
+    {
+      icon: 'terraform',
+      title: 'Terraform / IaC',
+      text: 'Infrastructure as code with reusable modules, state and repeatable provisioning.',
+      color: '#a78bfa',
+    },
+    {
+      icon: 'ansible',
+      title: 'Ansible',
+      text: 'Configuration management, playbooks, inventory and automated server tasks.',
+      color: '#fb923c',
+    },
+    {
+      icon: 'grafana',
+      title: 'Grafana & Monitoring',
+      text: 'Dashboards, metrics, alerts and observability with Prometheus and Grafana.',
+      color: '#f59e0b',
+    },
+    {
+      icon: 'activity',
+      title: 'DevOps Practices',
+      text: 'CI/CD, health checks, uptime monitoring, logging and reliable always-on services.',
+      color: '#34d399',
+    },
   ],
 
   // ---- Projects ----
@@ -86,5 +117,5 @@ window.PORTFOLIO = {
     { name: 'Email', handle: 'you@example.com', url: 'mailto:you@example.com', icon: 'mail', color: '#a78bfa' },
   ],
 
-  footer: 'Professional IT portfolio · Built for clarity, reliability and safe operations.',
+  footer: 'IT Support & DevOps portfolio · Docker · Terraform · Ansible · Grafana · Monitoring',
 };
