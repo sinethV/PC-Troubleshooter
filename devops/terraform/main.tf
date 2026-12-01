@@ -37,8 +37,9 @@ variable "prometheus_port" {
 }
 
 locals {
-  module_dir = path.module
-  devops_dir = "${local.module_dir}/.."
+  # abspath() is required: the Docker provider rejects relative host paths.
+  module_dir = abspath(path.module)
+  devops_dir = abspath("${local.module_dir}/..")
 }
 
 resource "docker_network" "devops" {
@@ -69,8 +70,8 @@ resource "docker_volume" "grafana_data" {
 }
 
 resource "docker_container" "portfolio" {
-  name  = "portfolio-site"
-  image = docker_image.portfolio.image_id
+  name    = "portfolio-site"
+  image   = docker_image.portfolio.image_id
   restart = "unless-stopped"
 
   ports {
